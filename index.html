@@ -1,0 +1,2563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Great Houses — A Chronicle of the Seven Kingdoms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Cinzel+Decorative:wght@700;900&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#15120D;
+    --ink-2:#1D1811;
+    --parchment:#EAE0C4;
+    --parchment-dim:#CBB98C;
+    --parchment-faint:#8f8262;
+    --ember:#8f3232;
+    --bronze:#B08D46;
+    --bronze-bright:#d4ac5c;
+    --steel:#545B5E;
+    --shadow:rgba(0,0,0,.55);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--parchment);
+    font-family:'EB Garamond', serif;
+    font-size:19px;
+    line-height:1.6;
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important;}
+  }
+
+  h1,h2,h3{
+    font-family:'Cinzel', serif;
+    letter-spacing:.04em;
+    margin:0;
+    font-weight:700;
+  }
+  .eyebrow{
+    font-family:'Cinzel', serif;
+    font-size:.72rem;
+    letter-spacing:.32em;
+    text-transform:uppercase;
+    color:var(--bronze-bright);
+  }
+  a{color:inherit;}
+  ::selection{background:var(--ember); color:var(--parchment);}
+
+  /* texture */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:1; opacity:.16; mix-blend-mode:overlay;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(255,255,255,.5) 0, transparent 45%),
+      radial-gradient(circle at 80% 70%, rgba(255,255,255,.35) 0, transparent 50%);
+  }
+  .grain::after{
+    content:"";
+    position:absolute; inset:0;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,.03) 0px, transparent 1px, transparent 2px, rgba(0,0,0,.03) 3px);
+  }
+
+  /* nav */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:center; gap:14px;
+    padding:16px 20px;
+    background:linear-gradient(to bottom, rgba(21,18,13,.92), rgba(21,18,13,0));
+    backdrop-filter:blur(2px);
+  }
+  .seal{
+    width:30px; height:30px; border-radius:50%;
+    border:1.5px solid var(--parchment-dim);
+    background:radial-gradient(circle at 35% 30%, var(--seal-color, var(--ember)) 0%, #2a1414 75%);
+    cursor:pointer; position:relative;
+    box-shadow:0 2px 5px var(--shadow), inset 0 0 0 1px rgba(0,0,0,.3);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .seal:hover{ transform:translateY(-3px) scale(1.08); box-shadow:0 6px 10px var(--shadow), inset 0 0 0 1px rgba(0,0,0,.3);}
+  .seal:focus-visible{ outline:2px solid var(--bronze-bright); outline-offset:3px; }
+  .seal .tip{
+    position:absolute; top:120%; left:50%; transform:translateX(-50%) translateY(-4px);
+    font-family:'Cinzel', serif; font-size:.62rem; letter-spacing:.12em; text-transform:uppercase;
+    white-space:nowrap; color:var(--parchment); background:var(--ink-2); border:1px solid var(--parchment-faint);
+    padding:4px 8px; opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease;
+  }
+  .seal:hover .tip, .seal:focus-visible .tip{ opacity:1; transform:translateX(-50%) translateY(0); }
+
+  /* hero */
+  header.hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center; padding:120px 24px 80px;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 15%, rgba(176,141,70,.10), transparent 60%),
+      linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%);
+    overflow:hidden;
+  }
+  header.hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      repeating-linear-gradient(90deg, rgba(176,141,70,.035) 0 1px, transparent 1px 90px),
+      repeating-linear-gradient(0deg, rgba(176,141,70,.035) 0 1px, transparent 1px 90px);
+    opacity:.5;
+  }
+  .stamp{
+    width:110px; height:110px; border-radius:50%; margin-bottom:28px;
+    display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(circle at 35% 30%, #a44 0%, #3a1414 78%);
+    border:2px solid var(--bronze);
+    box-shadow:0 10px 30px var(--shadow);
+    transform:scale(0);
+    animation:stampIn .7s cubic-bezier(.2,1.4,.4,1) .15s forwards;
+  }
+  @keyframes stampIn {
+    to { transform: scale(1); }
+}
+.stamp img {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    transform: none;
+}
+
+  header.hero h1{
+    font-size:clamp(2.6rem, 7vw, 5.4rem);
+    color:var(--parchment);
+    text-shadow:0 2px 24px rgba(0,0,0,.6);
+    line-height:1.05;
+  }
+  header.hero .sub{
+    margin-top:22px; max-width:640px;
+    font-family:'EB Garamond', serif; font-style:italic; font-size:1.25rem;
+    color:var(--parchment-dim);
+  }
+  header.hero .scrolldown{
+    margin-top:64px; font-family:'Cinzel', serif; font-size:.68rem; letter-spacing:.3em;
+    text-transform:uppercase; color:var(--parchment-faint);
+    display:flex; flex-direction:column; align-items:center; gap:10px;
+  }
+  header.hero .scrolldown .line{ width:1px; height:46px; background:linear-gradient(var(--bronze), transparent); animation:pulse 2.2s ease-in-out infinite; }
+  @keyframes pulse{ 0%,100%{opacity:.3;} 50%{opacity:1;} }
+
+  /* section intro */
+  .intro{
+    max-width:760px; margin:0 auto; padding:110px 24px 40px; text-align:center;
+  }
+  .intro h2{ font-size:clamp(1.8rem,4vw,2.6rem); margin-top:14px; }
+  .divider{
+    width:120px; height:1px; margin:26px auto; background:var(--bronze);
+    position:relative;
+  }
+  .divider::before{
+    content:"❖"; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    background:var(--ink); padding:0 14px; color:var(--bronze-bright); font-size:.8rem;
+  }
+  .intro p{ color:var(--parchment-dim); font-size:1.08rem; }
+
+  /* houses grid */
+  .houses{
+    max-width:1180px; margin:0 auto; padding:40px 24px 120px;
+    display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:34px 30px;
+  }
+  .house{
+    scroll-margin-top:100px;
+    position:relative;
+    background:linear-gradient(180deg, #1c170f 0%, #171208 100%);
+    border:1px solid rgba(176,141,70,.25);
+    padding:38px 30px 32px;
+    clip-path:polygon(0 0, 100% 0, 100% 88%, 50% 100%, 0 88%);
+    transition:transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+  .house:hover{
+    transform:translateY(-6px);
+    border-color:var(--house-color, var(--bronze));
+    box-shadow:0 18px 40px var(--shadow);
+  }
+  .house .icon{
+    width:74px; height:74px; margin:0 auto 18px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .house .icon svg{ width:100%; height:100%; stroke:var(--parchment); fill:none; stroke-width:1.4; opacity:.92; }
+  
+  .house h3{
+    text-align:center; font-size:1.5rem; color:var(--parchment);
+    letter-spacing:.06em;
+  }
+  .house .words{
+    text-align:center; font-style:italic; font-family:'EB Garamond', serif;
+    color:var(--house-color, var(--bronze-bright)); margin-top:8px; font-size:1.05rem;
+    letter-spacing:.02em;
+  }
+  .house .meta{
+    display:flex; justify-content:center; gap:18px; margin-top:16px;
+    font-family:'Cinzel', serif; font-size:.62rem; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--parchment-faint);
+  }
+  .house .meta span b{ display:block; color:var(--parchment-dim); font-family:'EB Garamond', serif; font-style:normal; font-size:.9rem; letter-spacing:0; text-transform:none; margin-top:3px;}
+  .house .lore{
+    margin-top:20px; padding-top:18px; border-top:1px solid rgba(176,141,70,.18);
+    color:var(--parchment-dim); font-size:.98rem; text-align:center;
+  }
+  .house .sigil-name{
+    text-align:center; margin-top:2px; font-size:.72rem; letter-spacing:.18em; text-transform:uppercase;
+    font-family:'Cinzel', serif; color:var(--parchment-faint);
+  }
+
+  #stark .icon img {
+    width: 280%;
+    height: 280%;
+    object-fit: contain;
+}
+  #lannister .icon img {
+    width: 280%;
+    height: 170%;
+    object-fit: contain;
+}
+  #targaryen .icon img {
+    width: 450%;
+    height: 200%;
+    object-fit: contain;
+}
+  #baratheon .icon img {
+    width: 250%;
+    height: 200%;
+    object-fit: contain;
+}
+  #tyrell .icon img {
+    width: 280%;
+    height: 280%;
+    object-fit: contain;
+}
+  #martell .icon img {
+    width: 250%;
+    height: 250%;
+    object-fit: contain;
+}
+  #greyjoy .icon img {
+    width: 250%;
+    height: 180%;
+    object-fit: contain;
+}
+  #tully .icon img {
+    width: 250%;
+    height: 250%;
+    object-fit: contain;
+}
+  #arryn .icon img {
+    width: 250%;
+    height: 210%;
+    object-fit: contain;
+}
+  footer{
+    text-align:center; padding:50px 24px 60px; color:var(--parchment-faint);
+    font-size:.85rem; border-top:1px solid rgba(176,141,70,.18);
+  }
+  footer .eyebrow{ display:block; margin-bottom:10px; }
+
+  /* section wrapper shared by characters/timeline/quiz */
+  .panel{
+    scroll-margin-top:90px;
+    border-top:none;
+  }
+
+  /* characters */
+.characters{
+    width:100%;
+    max-width:1180px;
+    margin:0 auto;
+    padding:40px 24px 110px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,250px);
+    justify-content:center;
+    gap:26px;
+    box-sizing:border-box;
+}
+
+.char-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: contain;
+    object-position: center;
+    border: none;
+    border-radius: 8px;
+    display: block;
+    margin-bottom: 12px;
+}
+.char-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--c-color, var(--bronze));
+}
+.char-card {
+    width: 250px;
+    max-width: 250px;
+    margin: 0 auto;
+    padding: 18px 16px;
+    text-align: center;
+    border: 1px solid rgba(176,141,70,.5);
+    border-radius: 8px;
+    background: linear-gradient(180deg, #1a150e, #141009);
+    transition: transform .3s ease, border-color .3s ease;
+    box-sizing: border-box;
+}
+
+  .char-avatar{
+    width:70px; height:70px; border-radius:50%; margin:0 auto 16px;
+    display:flex; align-items:center; justify-content:center;
+    border:2px solid var(--c-color, var(--bronze));
+    font-family:'Cinzel', serif; font-weight:700; font-size:1.3rem;
+    color:var(--parchment); background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.06), transparent 70%);
+  }
+  .char-card h3{ font-size:1.15rem; }
+  .char-card .role{
+    font-family:'Cinzel', serif; font-size:.62rem; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--c-color, var(--bronze-bright)); margin-top:8px;
+  }
+  .char-card p.bio{
+    margin-top:14px; color:var(--parchment-dim); font-size:.95rem;
+  }
+
+  /* timeline */
+  .timeline{
+    max-width:820px; margin:0 auto; padding:40px 24px 120px;
+    position:relative;
+  }
+  .timeline::before{
+    content:""; position:absolute; left:24px; top:0; bottom:0; width:1px;
+    background:linear-gradient(var(--bronze), rgba(176,141,70,.1));
+  }
+  @media (min-width:720px){
+    .timeline::before{ left:50%; transform:translateX(-1px); }
+  }
+  .t-item{
+    position:relative; padding:0 0 46px 56px;
+  }
+  @media (min-width:720px){
+    .t-item{ padding:0; width:50%; }
+    .t-item:nth-child(odd){ left:0; padding-right:50px; text-align:right; }
+    .t-item:nth-child(even){ left:50%; padding-left:50px; }
+    .t-item{ margin-bottom:50px; }
+  }
+  .t-dot{
+    position:absolute; left:18px; top:4px; width:13px; height:13px; border-radius:50%;
+    background:var(--ink-2); border:2px solid var(--bronze-bright);
+  }
+  @media (min-width:720px){
+    .t-item:nth-child(odd) .t-dot{ left:auto; right:-6.5px; }
+    .t-item:nth-child(even) .t-dot{ left:-6.5px; }
+  }
+  .t-step{
+    font-family:'Cinzel', serif; font-size:.6rem; letter-spacing:.18em; text-transform:uppercase;
+    color:var(--bronze-bright);
+  }
+  .t-item h3{ font-size:1.2rem; margin-top:6px; }
+  .t-place{
+    font-style:italic; color:var(--parchment-faint); font-size:.9rem; margin-top:3px;
+  }
+  .t-item p.desc{ margin-top:10px; color:var(--parchment-dim); font-size:.96rem; }
+
+  /* quiz */
+  .quiz-wrap{
+    max-width:640px; margin:0 auto; padding:40px 24px 130px;
+  }
+  .quiz-card{
+    border:1px solid rgba(176,141,70,.3); background:linear-gradient(180deg,#1c170f,#151109);
+    padding:40px 34px; position:relative; min-height:340px;
+    display:flex; flex-direction:column;
+  }
+  .quiz-progress{
+    display:flex; gap:6px; margin-bottom:26px;
+  }
+  .quiz-progress span{
+    flex:1; height:3px; background:rgba(176,141,70,.2); border-radius:2px; overflow:hidden;
+  }
+  .quiz-progress span i{
+    display:block; height:100%; width:0%; background:var(--bronze-bright); transition:width .3s ease;
+  }
+  .quiz-question{ font-size:1.35rem; font-family:'Cinzel', serif; line-height:1.4; margin-bottom:26px; }
+  .quiz-options{ display:flex; flex-direction:column; gap:12px; }
+  .quiz-opt{
+    text-align:left; padding:14px 18px; background:transparent; color:var(--parchment);
+    border:1px solid rgba(176,141,70,.3); font-family:'EB Garamond', serif; font-size:1.02rem;
+    cursor:pointer; transition:border-color .2s ease, background .2s ease, transform .15s ease;
+  }
+  .quiz-opt:hover{ border-color:var(--bronze-bright); background:rgba(176,141,70,.08); transform:translateX(3px); }
+  .quiz-opt:focus-visible{ outline:2px solid var(--bronze-bright); outline-offset:2px; }
+  .quiz-opt.selected{
+    border-color: var(--bronze-bright);
+    background: rgba(176,141,70,.18);
+    color: var(--parchment);
+  }
+  .quiz-result{ text-align:center; display:none; flex:1; flex-direction:column; align-items:center; justify-content:center; }
+  .quiz-result.show{ display:flex; }
+  .quiz-result .icon{ width:78px; height:78px; margin-bottom:16px; }
+  .quiz-result .icon svg{ width:100%; height:100%; stroke:var(--parchment); fill:none; stroke-width:1.4; }
+  .quiz-result .eyebrow{ margin-bottom:8px; }
+  .quiz-result h3{ font-size:1.7rem; }
+  .quiz-result .words{ font-style:italic; margin-top:8px; font-size:1.1rem; }
+  .quiz-result p.desc{ margin-top:16px; color:var(--parchment-dim); font-size:.98rem; max-width:460px; }
+  .quiz-restart{
+    margin-top:26px; background:none; border:1px solid var(--bronze); color:var(--parchment);
+    font-family:'Cinzel', serif; font-size:.68rem; letter-spacing:.16em; text-transform:uppercase;
+    padding:11px 22px; cursor:pointer; transition:background .2s ease;
+  }
+  .quiz-restart:hover{ background:rgba(176,141,70,.12); }
+
+  @media (max-width:480px){
+    body{ font-size:17px; }
+    nav{ gap:9px; padding:12px 10px; }
+    .seal{ width:24px; height:24px; }
+    .quiz-card{ padding:28px 22px; }
+  }
+  /* Game of Thrones Video */
+.got-video {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    overflow: hidden;
+    background: #000;
+}
+
+.got-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Sound Button */
+.sound-btn {
+    position: absolute;
+    right: 25px;
+    bottom: 25px;
+    z-index: 10;
+
+    padding: 12px 20px;
+    border: 1px solid #b08d46;
+    border-radius: 4px;
+
+    background: rgba(0, 0, 0, 0.75);
+    color: #f5e6c8;
+
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.sound-btn:hover {
+    background: rgba(176, 141, 70, 0.25);
+    color: #fff;
+    box-shadow: 0 0 15px rgba(176, 141, 70, 0.5);
+}
+/* ===== GAME OF THRONES INTRO VIDEO ===== */
+
+.got-intro-video {
+    position: relative;
+    width: 100%;
+    height: 70vh;
+    min-height: 450px;
+    overflow: hidden;
+    background: #000;
+}
+
+.got-intro-video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.got-video-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.15),
+        rgba(0,0,0,0.65)
+    );
+}
+
+.got-video-title {
+    position: absolute;
+    left: 50%;
+    bottom: 55px;
+    transform: translateX(-50%);
+    width: 90%;
+    text-align: center;
+    color: #fff;
+    text-shadow: 0 3px 12px rgba(0,0,0,0.9);
+}
+
+.got-video-title h1 {
+    margin: 0;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(38px, 7vw, 90px);
+    letter-spacing: 5px;
+}
+
+.got-video-title p {
+    margin: 12px 0 0;
+    font-family: 'Cinzel', serif;
+    font-size: clamp(14px, 2vw, 24px);
+    letter-spacing: 4px;
+}
+.quiz-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.quiz-navigation button {
+    background: var(--parchment);
+    color: var(--ink);
+    border: 1px solid var(--bronze);
+    padding: 10px 18px;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.quiz-navigation button:hover {
+    background: var(--bronze);
+    color: var(--parchment);
+}
+
+#prevBtn::before {
+    content: "← ";
+}
+
+#nextBtn::after {
+    content: " →";
+}
+.iron-throne-container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 50px auto;
+}
+
+.iron-throne-image {
+    display: block;
+    width: 650px;
+    max-width: 90%;
+    height: auto;
+    margin: 0 auto;
+}
+</style>
+</head>
+<body>
+
+<div class="got-intro-video">
+    <video id="gotVideo" autoplay muted loop playsinline>
+        <source src="got-intro.mp4" type="video/mp4">
+    </video>
+    <button id="soundBtn" class="sound-btn"> SOUND OFF</button>
+    
+    <div class="got-video-overlay"></div>
+
+    <div class="got-video-title">
+        <h1>GAME OF THRONES</h1>
+        <p>THE GREAT HOUSES OF WESTEROS</p>
+    </div>
+</div>
+<div class="grain" aria-hidden="true"></div>
+
+
+
+<header class="hero">
+  <div class="stamp" aria-hidden="true">
+    <img src="images/got-logo.png" alt="">
+  </div>
+  <span class="eyebrow">A Chronicle of Westeros</span>
+  <h1>The Great Houses</h1>
+  <p class="sub">Seven kingdoms, seven sigils, one throne. A field guide to the noble houses of the Game of Thrones saga — their seats, their words, and the wars they carry.</p>
+  <div class="scrolldown"><span>Descend</span><span class="line"></span></div>
+</header>
+
+<section class="intro">
+  <span class="eyebrow">Before the Throne</span>
+  <h2>Every banner tells a history</h2>
+  <div class="divider"></div>
+  <p>Long before the game is played, it is sworn to — in a sigil stitched on a banner, a motto carved over a gate, a seat built to outlast its lords. What follows are the seven houses whose rivalries shape the continent of Westeros.</p>
+</section>
+
+<section class="houses">
+
+  <article class="house" id="stark" style="--house-color:#a9adbe" onclick="openHouse('stark')">
+    <div class="icon" aria-hidden="true">
+      <img src="images/stark-sigil.png" alt="House Stark">
+    </div>
+    <h3>House Stark</h3>
+    <p class="sigil-name">Sigil — the Direwolf</p>
+    <p class="words">"Winter Is Coming"</p>
+    <div class="meta">
+      <span>Seat<b>Winterfell</b></span>
+      <span>Region<b>The North</b></span>
+    </div>
+    <p class="lore">Wardens of the North, ruling from a castle warmed by natural hot springs. Sworn to duty and to memory, the Starks measure their strength in patience.</p>
+  </article>
+
+  <article class="house" id="lannister" style="--house-color:#c94747" onclick="openHouse('lannister')">
+    <div class="icon" aria-hidden="true">
+   <img src="images/lannister-sigil.png" alt="House Lannister">
+    </div>
+    <h3>House Lannister</h3>
+    <p class="sigil-name">Sigil — the Lion</p>
+    <p class="words">"Hear Me Roar"</p>
+    <div class="meta">
+      <span>Seat<b>Casterly Rock</b></span>
+      <span>Region<b>The Westerlands</b></span>
+    </div>
+    <p class="lore">The wealthiest house in the Seven Kingdoms, built on gold mines and a reputation for always repaying its debts — in coin or in kind.</p>
+  </article>
+
+  <article class="house" id="targaryen" style="--house-color:#b46fce" onclick="openHouse('targaryen')">
+    <div class="icon" aria-hidden="true">
+      <img src="images/targaryen-sigil.png" alt="House Targaryen">
+    </div>
+    <h3>House Targaryen</h3>
+    <p class="sigil-name">Sigil — the Three-Headed Dragon</p>
+    <p class="words">"Fire and Blood"</p>
+    <div class="meta">
+      <span>Seat<b>Dragonstone</b></span>
+      <span>Region<b>Valyrian in origin</b></span>
+    </div>
+    <p class="lore">Descendants of Old Valyria, the only line known to have ridden dragons into war. Their claim to the Iron Throne is a scar the realm still carries.</p>
+  </article>
+  <article class="house" id="baratheon" style="--house-color:#c9a24a" onclick="openHouse('baratheon')">
+    <div class="icon" aria-hidden="true">
+      <img src="images/baratheon-sigil.png" alt="House Baratheon">
+    </div>
+    <h3>House Baratheon</h3>
+    <p class="sigil-name">Sigil — the Crowned Stag</p>
+    <p class="words">"Ours Is the Fury"</p>
+    <div class="meta">
+      <span>Seat<b>Storm's End</b></span>
+      <span>Region<b>The Stormlands</b></span>
+    </div>
+    <p class="lore">A house forged by rebellion, holding a castle that legend says has never fallen to siege or storm.</p>
+  </article>
+
+  <article class="house" id="tyrell" style="--house-color:#7fae5e" onclick="openHouse('tyrell')">
+    <div class="icon" aria-hidden="true">
+      <img src="images/tyrell-sigil.png" alt="House Tyrell">
+    </div>
+    <h3>House Tyrell</h3>
+    <p class="sigil-name">Sigil — the Golden Rose</p>
+    <p class="words">"Growing Strong"</p>
+    <div class="meta">
+      <span>Seat<b>Highgarden</b></span>
+      <span>Region<b>The Reach</b></span>
+    </div>
+    <p class="lore">Lords of the most fertile region in Westeros, the Tyrells trade in grain, gold, and careful alliances.</p>
+  </article>
+
+  <article class="house" id="martell" style="--house-color:#d38a3d" onclick="openHouse('martell')">
+    <div class="icon" aria-hidden="true">
+      <img src="images/martell-sigil.png" alt="House Martell">
+    </div>
+    <h3>House Martell</h3>
+    <p class="sigil-name">Sigil — the Sun and Spear</p>
+    <p class="words">"Unbowed, Unbent, Unbroken"</p>
+    <div class="meta">
+      <span>Seat<b>Sunspear</b></span>
+      <span>Region<b>Dorne</b></span>
+    </div>
+    <p class="lore">The only region never conquered by outside force. Dorne's laws and customs remain distinctly its own within the Seven Kingdoms.</p>
+  </article>
+
+  <article class="house" id="greyjoy" style="--house-color:#5c8a9c" onclick="openHouse('greyjoy')">
+    <div class="icon" aria-hidden="true">
+      <img src="images/greyjoy-sigil.png" alt="House Greyjoy">
+    </div>
+    <h3>House Greyjoy</h3>
+    <p class="sigil-name">Sigil — the Kraken</p>
+    <p class="words">"We Do Not Sow"</p>
+    <div class="meta">
+      <span>Seat<b>Pyke</b></span>
+      <span>Region<b>The Iron Islands</b></span>
+    </div>
+    <p class="lore">A seafaring people who hold that what is taken by the sword is worth more than what is grown or bought.</p>
+  </article>
+
+<article class="house" id="tully" style="--house-color:#5b8db8" onclick="openHouse('tully')">
+    <div class="icon" aria-hidden="true">
+        <img src="images/tully-sigil.png" alt="House Tully">
+    </div>
+
+    <h3>House Tully</h3>
+
+    <p class="sigil-name">Sigil – The Trout</p>
+
+    <p class="words">"Family, Duty, Honor"</p>
+
+    <div class="meta">
+        <span>Seat<b>Riverrun</b></span>
+        <span>Region<b>The Riverlands</b></span>
+    </div>
+
+    <p class="lore">
+        Lords of the Riverlands, the Tullys hold Riverrun and value family,
+        duty, and honor above all.
+    </p>
+</article>
+
+<article class="house" id="arryn" style="--house-color:#8a9bb8" onclick="openHouse('arryn')">
+    <div class="icon" aria-hidden="true">
+        <img src="images/arryn-sigil.png" alt="House Arryn">
+    </div>
+
+    <h3>House Arryn</h3>
+
+    <p class="sigil-name">Sigil – The Falcon and the Moon</p>
+
+    <p class="words">"As High as Honor"</p>
+
+    <div class="meta">
+        <span>Seat<b>The Eyrie</b></span>
+        <span>Region<b>The Vale</b></span>
+    </div>
+
+    <p class="lore">
+        Lords of the Vale, the Arryns rule from the Eyrie and hold honor
+        above all else.
+    </p>
+</article>
+
+</section>
+
+<section class="panel" id="characters">
+  <div class="intro">
+    <span class="eyebrow">Faces of the Realm</span>
+    <h2>Characters from every house</h2>
+    <div class="divider"></div>
+    <p>Discover the kings, queens, warriors, and schemers who shaped the history of the great houses of Westeros.</p>
+    <!-- Dynamic Character Search & House Filter -->
+<div class="char-controls">
+  <input
+    type="text"
+    id="charSearch"
+    placeholder="Search character or bio..."
+    aria-label="Search characters"
+  >
+</div>
+  </div>
+  <div class="characters" id="characterList">
+  <!-- Character cards will be generated automatically -->
+</div>
+</section>
+
+<section class="panel" id="timeline">
+  <div class="intro">
+    <span class="eyebrow">A Realm at War</span>
+    <h2>The War of the Five Kings</h2>
+    <div class="divider"></div>
+    <p>When the King in the North, two Baratheon brothers, and a Lannister-held throne all claim the same crown, the Seven Kingdoms tear themselves apart. The major turns of that war:</p>
+  </div>
+  <div class="timeline">
+
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <span class="t-step">Opening Move</span>
+      <h3>Eddard Stark's Execution</h3>
+      <p class="t-place">King's Landing</p>
+      <p class="desc">Accused of treason, the Hand of the King is executed in public, shattering any fragile peace between Stark and Lannister.</p>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <span class="t-step">First Crown</span>
+      <h3>Robb Stark Crowned</h3>
+      <p class="t-place">Riverrun</p>
+      <p class="desc">The northern and river lords declare Robb Stark King in the North, refusing to bend to Lannister rule.</p>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <span class="t-step">Second Crown</span>
+      <h3>Renly's Claim</h3>
+      <p class="t-place">Storm's End &amp; Highgarden</p>
+      <p class="desc">Renly Baratheon, backed by the wealth and armies of House Tyrell, declares himself king ahead of his elder brother.</p>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <span class="t-step">Third Crown</span>
+      <h3>Stannis's Claim</h3>
+      <p class="t-place">Dragonstone</p>
+      <p class="desc">Stannis Baratheon insists the throne is his by right of birth order and law, whatever the realm thinks of him.</p>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <span class="t-step">Turning Point</span>
+      <h3>Battle of the Blackwater</h3>
+      <p class="t-place">King's Landing</p>
+      <p class="desc">Stannis's fleet is broken by wildfire and a last-minute Tyrell-Lannister alliance beneath the capital's walls.</p>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <span class="t-step">The Betrayal</span>
+      <h3>The Red Wedding</h3>
+      <p class="t-place">The Twins</p>
+      <p class="desc">A wedding feast turns into an ambush that ends House Stark's claim to the North in a single night.</p>
+    </div>
+
+    <div class="t-item">
+      <div class="t-dot"></div>
+      <span class="t-step">Aftermath</span>
+      <h3>An Uneasy Peace</h3>
+      <p class="t-place">Westeros</p>
+      <p class="desc">With three of the five claimants dead, the open war quiets — but the throne beneath it all remains contested.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="panel" id="quiz">
+  <div class="intro">
+    <span class="eyebrow">Take the Measure of Yourself</span>
+    <h2>Which character are you?</h2>
+    <div class="divider"></div>
+    <p>Answer honestly. The sigils don't lie.</p>
+  </div>
+  <div class="quiz-wrap">
+    <div class="quiz-card">
+      <div class="quiz-progress" id="quizProgress"></div>
+      <div id="quizBody">
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-navigation">
+    <button id="prevBtn" type="button">← Previous</button>
+    <button id="nextBtn" type="button">Next →</button>
+</div>
+      </div>
+      <div class="quiz-result" id="quizResult">
+        <div class="icon" id="resultIcon"></div>
+        <span class="eyebrow" id="resultHouseLabel"></span>
+        <h3 id="resultName"></h3>
+        <p class="words" id="resultWords"></p>
+        <p class="desc" id="resultDesc"></p>
+        <button class="quiz-restart" id="quizRestart">Ask the raven again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="iron-throne-container">
+    <img src="images/iron-throne.png" alt="The Iron Throne" class="iron-throne-image">
+</div>
+<footer>
+  <span class="eyebrow">✦</span>
+  A Somdeb chronicle, drawn and written independently — not affiliated with or endorsed by HBO.
+</footer>
+
+<script>
+  document.querySelectorAll('.seal').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const el = document.querySelector(btn.dataset.target);
+      if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+
+  // ---- House data (reused for quiz results) ----
+  const houseData = {
+    stark:{
+      name:"House Stark", color:"#a9adb0", words:'"Winter Is Coming"',
+      desc:"You value loyalty and endurance over ambition. You'd rather hold a line than chase a crown.",
+      icon:'<svg viewBox="0 0 100 100"><path d="M50 12c-9 10-13 16-13 26 0 8 4 13 4 20 0 8-6 12-6 20 0 8 7 12 15 12s15-4 15-12c0-8-6-12-6-20 0-7 4-12 4-20 0-10-4-16-13-26z"/><path d="M35 40l-14-6M65 40l14-6M33 58l-13 4M67 58l13 4"/><circle cx="50" cy="34" r="3"/></svg>'
+    },
+    lannister:{
+      name:"House Lannister", color:"#c94747", words:'"Hear Me Roar"',
+      desc:"You lead with wit and resources, not brute force. You always know the price of everything — and everyone.",
+      icon:'<svg viewBox="0 0 100 100"><circle cx="50" cy="48" r="16"/><path d="M50 20v8M50 68v8M22 48h8M70 48h8M30 28l6 6M70 28l-6 6M30 68l6-6M70 68l-6-6M38 22l4 8M62 22l-4 8M38 74l4-8M62 74l-4-8"/></svg>'
+    },
+    targaryen:{
+      name:"House Targaryen", color:"#b46fce", words:'"Fire and Blood"',
+      desc:"You think in dynasties, not days. Bold, and unwilling to accept the world as it currently stands.",
+      icon:'<svg viewBox="0 0 100 100"><path d="M50 70V30M50 30l-16 14M50 30l16 14M20 46c4-8 10-12 14-12M80 46c-4-8-10-12-14-12M50 70l-10 12M50 70l10 12"/><circle cx="50" cy="24" r="4"/><circle cx="20" cy="46" r="3"/><circle cx="80" cy="46" r="3"/></svg>'
+    },
+    baratheon:{
+      name:"House Baratheon", color:"#c9a24a", words:'"Ours Is the Fury"',
+      desc:"You believe rules exist for a reason, and you'll enforce them even when no one thanks you for it.",
+      icon:'<svg viewBox="0 0 100 100"><path d="M50 20l4 10 10-4-4 10 10 4-10 4 4 10-10-4-4 10-4-10-10 4 4-10-10-4 10-4-4-10 10 4z"/><path d="M50 44v34M50 78l-10 10M50 78l10 10M42 60l-16 4M58 60l16 4"/></svg>'
+    },
+    tyrell:{
+      name:"House Tyrell", color:"#7fae5e", words:'"Growing Strong"',
+      desc:"You build influence quietly, through charm and long-term alliances rather than open confrontation.",
+      icon:'<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="8"/><path d="M50 42c0-10 8-16 8-16s6 8-2 16zM50 42c0-10-8-16-8-16s-6 8 2 16zM58 50c10 0 16 8 16 8s-8 6-16-2zM42 50c-10 0-16 8-16 8s8 6 16-2zM50 58c0 10 8 16 8 16s6-8-2-16zM50 58c0 10-8 16-8 16s-6-8 2-16z"/></svg>'
+    },
+    martell:{
+      name:"House Martell", color:"#d38a3d", words:'"Unbowed, Unbent, Unbroken"',
+      desc:"You're fiercely independent, slow to trust outsiders, and you never forget a debt owed to your kin.",
+      icon:'<svg viewBox="0 0 100 100"><circle cx="50" cy="40" r="14"/><path d="M50 54v34M42 74l16-16M42 90l16-16"/></svg>'
+    },
+    greyjoy:{
+      name:"House Greyjoy", color:"#5c8a9c", words:'"We Do Not Sow"',
+      desc:"You'd rather take what you want directly than wait for it to be given. Independence matters more than comfort.",
+      icon:'<svg viewBox="0 0 100 100"><path d="M50 20c-8 0-14 6-14 14 0 10 6 14 6 22 0 4-4 6-4 10M50 20c8 0 14 6 14 14 0 10-6 14-6 22 0 4 4 6 4 10M42 66c-4 4-4 10 0 14M58 66c4 4 4 10 0 14M50 46v20"/></svg>'
+    }
+  };
+
+  const questions = [
+  {
+    q: "A crisis hits your family. What's your first move?",
+    options: [
+      {t: "Protect my family, whatever the cost.", c: "jon-snow"},
+      {t: "Find the smartest way to turn the situation in my favour.", c: "tyrion-lannister"},
+      {t: "Take bold action and face the danger head-on.", c: "daenerys-targaryen"},
+      {t: "Follow duty and do what is right.", c: "ned-stark"}
+    ]
+  },
+  {
+    q: "Which quality describes you best?",
+    options: [
+      {t: "Bravery and loyalty", c: "jon-snow"},
+      {t: "Intelligence and wit", c: "tyrion-lannister"},
+      {t: "Ambition and determination", c: "daenerys-targaryen"},
+      {t: "Honor and discipline", c: "ned-stark"}
+    ]
+  },
+  {
+    q: "How would you handle an enemy?",
+    options: [
+      {t: "Face them directly.", c: "arya-stark"},
+      {t: "Outsmart them.", c: "tyrion-lannister"},
+      {t: "Use power and intimidation.", c: "cersei-lannister"},
+      {t: "Give them a chance before fighting.", c: "brienne-of-tarth"}
+    ]
+  },
+  {
+    q: "What matters most to you?",
+    options: [
+      {t: "Family", c: "ned-stark"},
+      {t: "Freedom", c: "theon-greyjoy"},
+      {t: "Justice", c: "oberyn-martell"},
+      {t: "Knowledge", c: "samwell-tarly"}
+    ]
+  },
+  {
+    q: "Choose your ideal way to gain influence.",
+    options: [
+      {t: "Earn people's respect.", c: "jon-snow"},
+      {t: "Use charm and diplomacy.", c: "margaery-tyrell"},
+      {t: "Use intelligence and strategy.", c: "tyrion-lannister"},
+      {t: "Take power and never give it up.", c: "cersei-lannister"}
+    ]
+  },
+  {
+    q: "How do you want people to remember you?",
+    options: [
+      {t: "As someone who protected others.", c: "brienne-of-tarth"},
+      {t: "As someone who changed the world.", c: "daenerys-targaryen"},
+      {t: "As someone who never gave up.", c: "arya-stark"},
+      {t: "As someone who always stood for honor.", c: "ned-stark"}
+    ]
+  },
+  {
+    q: "When faced with an impossible choice, what guides you?",
+    options: [
+      {t: "My heart and the people I love.", c: "jon-snow"},
+      {t: "Logic and careful planning.", c: "tyrion-lannister"},
+      {t: "My ambition and greater purpose.", c: "daenerys-targaryen"},
+      {t: "My principles and sense of duty.", c: "brienne-of-tarth"}
+    ]
+  }
+];
+  let qIndex = 0;
+  const scores = {};
+  const answers = [];
+
+questions.forEach(question => {
+  question.options.forEach(option => {
+    scores[option.c] = 0;
+  });
+});
+  const progressEl = document.getElementById('quizProgress');
+  const questionEl = document.getElementById('quizQuestion');
+  const optionsEl = document.getElementById('quizOptions');
+  const quizBody = document.getElementById('quizBody');
+  const quizResult = document.getElementById('quizResult');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+
+  function buildProgress(){
+    progressEl.innerHTML = questions.map(()=>'<span><i></i></span>').join('');
+  }
+  function updateProgress(){
+    const bars = progressEl.querySelectorAll('i');
+    bars.forEach((bar, i)=>{ bar.style.width = i < qIndex ? '100%' : (i === qIndex ? '50%' : '0%'); });
+  }
+  function renderQuestion(){
+    const current = questions[qIndex];
+
+    questionEl.textContent = current.q;
+    optionsEl.innerHTML = '';
+
+    current.options.forEach((opt, i) => {
+        const btn = document.createElement('button');
+
+        btn.className = 'quiz-opt';
+        btn.textContent = opt.t;
+        if (answers[qIndex] === opt.c) {
+        btn.classList.add('selected');
+}
+
+        btn.addEventListener('click', () => {
+            // Remove previous selection
+            document.querySelectorAll('.quiz-opt').forEach(b => {
+                b.classList.remove('selected');
+            });
+
+            // Select this answer
+            btn.classList.add('selected');
+
+            // Store the selected answer
+            answers[qIndex] = opt.c;
+        });
+
+        optionsEl.appendChild(btn);
+    });
+
+    updateProgress();
+
+    prevBtn.disabled = qIndex === 0;
+    nextBtn.disabled = false;
+    prevBtn.onclick = () => {
+    if (qIndex > 0) {
+        qIndex--;
+        renderQuestion();
+    }
+};
+
+nextBtn.onclick = () => {
+    if (qIndex < questions.length - 1) {
+        qIndex++;
+        renderQuestion();
+    } else {
+        showResult();
+    }
+};
+}
+  function showResult(){
+    let winner = 'stark', best = -1;
+    Object.entries(scores).forEach(([house, score])=>{
+      if(score > best){ best = score; winner = house; }
+    });
+    const data = characterData.find(c => c.id === winner || c.house === winner || c.houseId === winner);
+    document.getElementById('resultIcon').innerHTML = `<img src="${data.photo}" alt="${data.name}" style="width:100%;height:100%;object-fit:contain;border-radius:50%;">`;
+    document.getElementById('resultIcon').style.setProperty('--house-color', data.color);
+    document.getElementById('resultHouseLabel').textContent = "Your Character Is";
+    document.getElementById('resultName').textContent = data.name;
+    document.getElementById('resultWords').textContent = data.nature;
+    document.getElementById('resultWords').style.color = data.color;
+    document.getElementById('resultDesc').textContent = data.bio;
+    quizBody.style.display = 'none';
+    quizResult.classList.add('show');
+  }
+  document.getElementById('quizRestart').addEventListener('click', ()=>{
+    qIndex = 0;
+    Object.keys(scores).forEach(k => scores[k] = 0);
+    quizResult.classList.remove('show');
+    quizBody.style.display = '';
+    renderQuestion();
+  });
+
+  buildProgress();
+  renderQuestion();
+  // Character Search & House Filter
+const characterData = [
+  {
+    id: "jon-snow",
+    name: "Jon Snow",
+    role: "House Stark",
+    color: "#a9adb0",
+    initials: "JS",
+    bio: "Raised at Winterfell as a bastard, he rises through the Night's Watch to lead the North itself.",
+    photo: "images/jon-snow.jpg",
+    nature: "Brave, loyal, honorable and protective.",
+  },
+  {
+    id:"ygritte",
+    name: "Ygritte",
+    role: "Free Folk",
+    bio: "A fierce wildling warrior from beyond the Wall, Ygritte becomes one of Jon Snow's closest companions and loves him deeply.",
+    photo: "images/ygritte.jpg",
+    nature: "Fierce, independent, brave, outspoken and fiercely loyal."
+  },
+  {
+    id:"ned-stark",
+    name: "Ned Stark",
+    role: "House Stark",
+    bio: "The honorable Lord of Winterfell and Warden of the North, Ned Stark is a respected leader who places duty and honor above personal ambition.",
+    photo: "images/ned-stark.jpg",
+    nature: "Honorable, loyal, disciplined, wise and deeply devoted to his family."
+  },
+  {
+    id:"catelyn-stark",
+    name: "Catelyn Stark",
+    role: "House Stark",
+    bio: "Lady of Winterfell and wife of Ned Stark, Catelyn is fiercely devoted to her family and determined to protect her children through the dangers of Westeros.",
+    photo: "images/catelyn-stark.jpg",
+    nature: "Protective, strong-willed, loyal, intelligent and fiercely devoted to her family."
+  },
+  {
+    id: "robb-stark",
+    name: "Robb Stark",
+    role: "House Stark",
+    color: "#6f7f87",
+    initials: "RS",
+    bio: "The eldest son of Ned Stark, Robb rises as the King in the North and leads the Stark armies in his campaign to defend his family and reclaim the North.",
+    photo: "images/robb-stark.jpg",
+    nature: "Brave, honorable, loyal, determined and a natural-born leader."
+  },
+  {
+    id:"sansa-stark",
+    name: "Sansa Stark",
+    role: "House Stark",
+    bio: "The eldest Stark daughter, Sansa grows from a sheltered young girl into a resilient and capable leader who learns to survive the politics of Westeros.",
+    photo: "images/sansa-stark.jpg",
+    nature: "Graceful, intelligent, patient, resilient and politically astute."
+  },
+  {
+    id: "arya-stark",
+    name: "Arya Stark",
+    role: "House Stark",
+    color: "#7d8b78",
+    initials: "AS",
+    bio: "The fierce youngest Stark daughter, Arya trains to become a skilled fighter and assassin while seeking justice for her family.",
+    photo: "images/arya-stark.jpg",
+    nature: "Fierce, independent, determined, resourceful and fiercely loyal."
+  },
+  {
+    id: "bran-stark",
+    name: "Bran Stark",
+    role: "House Stark",
+    color: "#4f8fa3",
+    initials: "BS",
+    bio: "The second son of House Stark, Bran's journey takes him beyond the ordinary world as he develops mysterious powers and becomes the Three-Eyed-Raven.",
+    photo: "images/bran-stark.jpg",
+    nature: "Quiet, thoughtful, observant, mysterious and deeply connected to the past."
+  },
+  {
+    id: "tywin-lannister",
+    name: "Tywin Lannister",
+    role: "House Lannister",
+    color: "#8b6f47",
+    initials: "TL",
+    bio: "The formidable Lord of Casterly Rock and patriarch of House Lannister, Tywin is a powerful strategist who places his family's legacy and power above all else.",
+    photo: "images/tywin-lannister.jpg",
+    nature: "Strategic, ruthless, disciplined, commanding and fiercely protective of his family's legacy."
+  },
+  {
+    id: "tyrion-lannister",
+    name: "Tyrion Lannister",
+    role: "House Lannister",
+    color: "#c94747",
+    initials: "TL",
+    bio: "The sharpest mind in a house that prizes strength, he outtalks enemies twice his size.",
+    photo: "images/tyrion-lannister.jpg",
+    nature: "Intelligent, witty, sarcastic, strategic and compassionate.",
+  },
+  {
+    id: "jaime-lannister",
+    name: "Jaime Lannister",
+    role: "House Lannister",
+    color: "#b08a55",
+    initials: "JL",
+    bio: "The eldest son of Tywin Lannister and a legendary knight of the Kingsguard, Jaime is known as the Kingslayer and struggles between his honor, duty and family.",
+    photo: "images/jaime-lannister.jpg",
+    nature: "Brave, skilled, proud, loyal, conflicted and fiercely protective of those he loves."
+  },
+  {
+    id: "cersei-lannister",
+    name: "Cersei Lannister",
+    role: "House Lannister",
+    color: "#9b7a45",
+    initials: "CL",
+    bio: "The ambitious daughter of Tywin Lannister, Cersei is determined to protect her children and secure power for House Lannister, eventually claiming the Iron Throne herself.",
+    photo: "images/cersei-lannister.jpg",
+    nature: "Ambitious, cunning, proud, fiercely protective and ruthless."
+  },
+  {
+    id: "daenerys-targaryen",
+    name: "Daenerys Targaryen",
+    role: "House Targaryen",
+    color: "#b46fce",
+    initials: "DT",
+    bio: "Exiled as a child, she claws her way back toward her family's lost power.",
+    photo: "images/daenerys-targaryen.jpg",
+    nature: "Determined, compassionate, ambitious and fiercely protective of her people.",
+  },
+  {
+    id: "viserys-targaryen",
+    name: "Viserys Targaryen",
+    role: "House Targaryen",
+    color: "#d8c7a5",
+    initials: "VT",
+    bio: "The exiled heir of House Targaryen, Viserys dreams of reclaiming the Iron Throne and restoring his family to power.",
+    photo: "images/viserys-targaryen.jpg",
+    nature: "Ambitious, proud, impatient, insecure and obsessed with reclaiming the throne."
+  },
+  {
+    id: "stannis-baratheon",
+    name: "Stannis Baratheon",
+    role: "House Baratheon",
+    color: "#c9a24a",
+    initials: "SB",
+    bio: "A stern claimant who holds that the throne is his by law.",
+    photo: "images/stannis-baratheon.jpg",
+    nature: "Stern, disciplined, stubborn, lawful and determined.",
+  },
+  {
+    id: "margaery-tyrell",
+    name: "Margaery Tyrell",
+    role: "House Tyrell",
+    color: "#7fae5e",
+    initials: "MT",
+    bio: "A rose with thorns, she marries her way toward influence.",
+    photo: "images/margaery-tyrell.jpg",
+    nature: "Clever, charming, ambitious, diplomatic and politically skilled."
+  },
+  {
+    id: "oberyn-martell",
+    name: "Oberyn Martell",
+    role: "House Martell",
+    color: "#d38a3d",
+    initials: "OM",
+    bio: "A prince as skilled with a blade as with a grudge.",
+    photo: "images/oberyn-martell.jpg",
+    nature: "Passionate, fearless, vengeful, charismatic and fiercely loyal."
+  },
+  {
+    id: "theon-greyjoy",
+    name: "Theon Greyjoy",
+    role: "House Greyjoy",
+    color: "#5c8a9c",
+    initials: "TG",
+    bio: "Raised away from his own house, he is caught between two families.",
+    photo: "images/theon-greyjoy.jpg",
+    nature: "Conflicted, insecure, ambitious and resilient."
+  },
+  {
+    id: "samwell-tarly",
+    name: "Samwell Tarly",
+    role: "House Tarly",
+    color: "#53606b",
+    initials: "ST",
+    bio: "A gentle and intelligent young man who joins the Night's Watch, Samwell proves his courage through knowledge, loyalty and determination despite his lack of confidence as a warrior.",
+    photo: "images/samwell-tarly.jpg",
+    nature: "Kind, intelligent, loyal, compassionate, cautious and quietly courageous."
+  },  
+  {
+    id: "three-eyed-raven",
+    name: "Three-Eyed Raven",
+    role: "Greenseer",
+    color: "#536b70",
+    initials: "TR",
+    bio: "An ancient greenseer who possesses the ability to see visions of the past and present. He guides Bran Stark in understanding his powers and the hidden history of Westeros.",
+    photo: "images/three-eyed-raven.jpg",
+    nature: "Wise, mysterious, patient, ancient and deeply knowledgeable."
+},
+{
+    id: "brienne-of-tarth",
+    name: "Brienne of Tarth",
+    role: "House Tarth",
+    color: "#6f7f86",
+    initials: "BT",
+    bio: "A fierce and honorable warrior from the island of Tarth, Brienne is devoted to protecting those she has sworn to serve.",
+    photo: "images/brienne-of-tarth.jpg",
+    nature: "Honorable, loyal, brave, determined and fiercely protective."
+},
+{
+    id: "khal-drogo",
+    name: "Khal Drogo",
+    role: "Dothraki Khal",
+    color: "#a65f32",
+    initials: "KD",
+    bio: "The fearsome leader of the Dothraki, Khal Drogo is a powerful warrior known for his strength, courage and fierce leadership.",
+    photo: "images/khal-drogo.jpg",
+    nature: "Fierce, fearless, dominant, loyal and protective."
+},
+{
+    id: "petyr-baelish",
+    name: "Petyr Baelish",
+    role: "House Baelish",
+    color: "#3d4650",
+    initials: "PB",
+    bio: "A cunning courtier and master manipulator who rises through Westeros by exploiting secrets, ambition and political intrigue.",
+    photo: "images/petyr-baelish.jpg",
+    nature: "Cunning, ambitious, manipulative, intelligent and calculating."
+},
+{
+    id: "jorah-mormont",
+    name: "Jorah Mormont",
+    role: "House Mormont",
+    color: "#4b5360",
+    initials: "JM",
+    bio: "A seasoned knight from Bear Island who becomes a devoted protector and trusted companion to Daenerys Targaryen.",
+    photo: "images/jorah-mormont.jpg",
+    nature: "Loyal, honorable, experienced, protective and devoted."
+},
+{
+    id: "ramsay-bolton",
+    name: "Ramsay Bolton",
+    role: "House Bolton",
+    color: "#3f4145",
+    initials: "RB",
+    bio: "The ruthless bastard of Roose Bolton who rises to become the heir of House Bolton, Ramsay is feared for his cruelty and brutal ambition.",
+    photo: "images/ramsay-bolton.jpg",
+    nature: "Ruthless, sadistic, cunning, cruel and ambitious."
+},
+{
+    id: "hodor",
+    name: "Hodor",
+    role: "House Stark",
+    color: "#53616a",
+    initials: "HO",
+    bio: "A gentle giant of Winterfell who serves House Stark faithfully and protects Bran Stark throughout their journey.",
+    photo: "images/hodor.jpg",
+    nature: "Gentle, loyal, protective, simple-hearted and courageous."
+},
+{
+    id: "joffrey-baratheon",
+    name: "Joffrey Baratheon",
+    role: "House Baratheon",
+    color: "#8b2635",
+    initials: "JB",
+    bio: "The young King of Westeros whose reign is marked by his desire for power, cruelty and a volatile temper.",
+    photo: "images/joffrey-baratheon.jpg",
+    nature: "Cruel, arrogant, entitled, volatile and power-hungry."
+},
+{
+    id: "night-king",
+    name: "Night King",
+    role: "White Walkers",
+    color: "#6b8795",
+    initials: "NK",
+    bio: "The ancient leader of the White Walkers, the Night King commands the Army of the Dead and seeks to bring an endless winter to the living.",
+    photo: "images/night-king.jpg",
+    nature: "Cold, ruthless, relentless, powerful and merciless."
+},
+];
+
+function renderCharacters() {
+    const container = document.getElementById("characterList");
+    const searchQuery = document.getElementById("charSearch").value.toLowerCase().trim();
+
+    // Hide all characters when search box is empty
+    if (searchQuery === "") {
+        container.innerHTML = "";
+        return;
+    }
+
+    const filtered = characterData.filter(char => {
+        return (
+            char.name.toLowerCase().includes(searchQuery) ||
+            char.role.toLowerCase().includes(searchQuery) ||
+            char.bio.toLowerCase().includes(searchQuery) ||
+            char.nature.toLowerCase().includes(searchQuery)
+        );
+    });
+
+    if (filtered.length === 0) {
+        container.innerHTML = "<p>No characters found.</p>";
+        return;
+    }
+
+    container.innerHTML = filtered.map(c => `
+        <article class="char-card" style="--c-color:${c.color}">
+            <img class="char-photo" src="${c.photo}" alt="${c.name}">
+            <div class="char-info">
+                <h3>${c.name}</h3>
+                <p class="role">${c.role}</p>
+                <p class="bio">${c.bio}</p>
+                <p class="nature"><strong>Nature:</strong> ${c.nature}</p>
+            </div>
+        </article>
+    `).join("");
+}
+
+document.getElementById("charSearch").addEventListener("input", renderCharacters);
+
+renderCharacters();
+const gotVideo = document.getElementById("gotVideo");
+const soundBtn = document.getElementById("soundBtn");
+
+soundBtn.addEventListener("click", () => {
+    gotVideo.muted = !gotVideo.muted;
+
+    if (gotVideo.muted) {
+        soundBtn.textContent = "🔇 SOUND OFF";
+    } else {
+        soundBtn.textContent = "🔊 SOUND ON";
+        gotVideo.volume = 1;
+    }
+});
+// ================= HOUSE DETAILS =================
+
+const houseDetails = {
+    stark: {
+        name: "House Stark",
+        history: "House Stark is one of the oldest and most respected houses of Westeros. The Starks ruled the North from Winterfell and were known for their loyalty, endurance and sense of duty.",
+        family: `
+<div style="text-align:center; padding:20px;">
+
+    <div style="display:inline-block; padding:12px 22px; border:2px solid #a98b5f; border-radius:8px; background:#151515;">
+        <strong>Rickard Stark</strong>
+    </div>
+
+    <div style="width:2px; height:35px; background:#a98b5f; margin:auto;"></div>
+
+    <div style="display:inline-block; padding:12px 22px; border:2px solid #a98b5f; border-radius:8px; background:#151515;">
+        <strong>Ned Stark</strong>
+    </div>
+
+    <div style="width:2px; height:35px; background:#a98b5f; margin:auto;"></div>
+
+   <div style="display:flex; justify-content:center; gap:15px; position:relative; padding-top:25px;">
+
+    <div style="position:absolute; top:0; left:10%; right:10%; height:2px; background:#a98b5f;"></div>
+
+    <div style="position:absolute; top:0; left:10%; right:10%; height:25px; display:flex; justify-content:space-around; pointer-events:none;">
+        <span style="width:2px; height:25px; background:#a98b5f;"></span>
+        <span style="width:2px; height:25px; background:#a98b5f;"></span>
+        <span style="width:2px; height:25px; background:#a98b5f;"></span>
+        <span style="width:2px; height:25px; background:#a98b5f;"></span>
+        <span style="width:2px; height:25px; background:#a98b5f;"></span>
+    </div>
+
+        <div style="width:110px; padding:10px 5px; border:2px solid #a98b5f; border-radius:8px; background:#151515;">
+            Robb Stark
+        </div>
+
+        <div style="width:110px; padding:10px 5px; border:2px solid #a98b5f; border-radius:8px; background:#151515;">
+            Sansa Stark
+        </div>
+
+        <div style="width:110px; padding:10px 5px; border:2px solid #a98b5f; border-radius:8px; background:#151515;">
+            Arya Stark
+        </div>
+
+        <div style="width:110px; padding:10px 5px; border:2px solid #a98b5f; border-radius:8px; background:#151515;">
+            Bran Stark
+        </div>
+
+        <div style="width:110px; padding:10px 5px; border:2px solid #a98b5f; border-radius:8px; background:#151515;">
+            Rickon Stark
+        </div>
+
+    </div>
+
+</div>
+`,
+        events: `
+            <ul>
+                <li>Rise of House Stark in the North</li>
+                <li>Ned Stark becomes Hand of the King</li>
+                <li>The War of the Five Kings</li>
+                <li>The Red Wedding</li>
+                <li>The Battle of Winterfell</li>
+            </ul>
+        `
+    
+    
+    },
+
+    lannister: {
+        name: "House Lannister",
+
+        history: "House Lannister is the wealthiest and one of the most powerful houses in Westeros. They rule the Westerlands from Casterly Rock and are known for their ambition, political influence and immense wealth.",
+
+        family: `
+<div style="display:flex; flex-direction:column; align-items:center; width:100%; padding:25px 5px;">
+
+    <!-- TYWIN -->
+    <div style="padding:12px 25px; border:2px solid #c99447; border-radius:8px; background:#171717; color:#eee; font-weight:bold; text-align:center;">
+        Tywin Lannister
+    </div>
+
+    <!-- LINE FROM TYWIN -->
+    <div style="width:2px; height:30px; background:#c99447;"></div>
+
+    <!-- LINE ACROSS THREE CHILDREN -->
+    <div style="width:75%; height:2px; background:#c99447;"></div>
+
+    <!-- JAIME / CERSEI / TYRION -->
+    <div style="display:flex; justify-content:space-between; width:85%;">
+
+        <!-- JAIME -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#c99447;"></div>
+
+            <div style="padding:12px 20px; border:2px solid #c99447; border-radius:8px; background:#171717; color:#eee; font-weight:bold; text-align:center;">
+                Jaime Lannister
+            </div>
+        </div>
+
+        <!-- CERSEI + HER CHILDREN -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:40%;">
+
+            <div style="width:2px; height:25px; background:#c99447;"></div>
+
+            <div style="padding:12px 20px; border:2px solid #c99447; border-radius:8px; background:#171717; color:#eee; font-weight:bold; text-align:center;">
+                Cersei Lannister
+            </div>
+
+            <!-- LINE TO CERSEI'S CHILDREN -->
+            <div style="width:2px; height:25px; background:#c99447;"></div>
+
+            <div style="width:90%; height:2px; background:#c99447;"></div>
+
+            <!-- JOFFREY / MYRCELLA / TOMMEN -->
+            <div style="display:flex; justify-content:space-between; width:100%;">
+
+                <div style="display:flex; flex-direction:column; align-items:center; width:32%;">
+                    <div style="width:2px; height:20px; background:#c99447;"></div>
+                    <div style="padding:10px 8px; border:2px solid #c99447; border-radius:8px; background:#171717; color:#eee; font-weight:bold; text-align:center; font-size:14px;">
+                        Joffrey<br>Baratheon
+                    </div>
+                </div>
+
+                <div style="display:flex; flex-direction:column; align-items:center; width:32%;">
+                    <div style="width:2px; height:20px; background:#c99447;"></div>
+                    <div style="padding:10px 8px; border:2px solid #c99447; border-radius:8px; background:#171717; color:#eee; font-weight:bold; text-align:center; font-size:14px;">
+                        Myrcella<br>Baratheon
+                    </div>
+                </div>
+
+                <div style="display:flex; flex-direction:column; align-items:center; width:32%;">
+                    <div style="width:2px; height:20px; background:#c99447;"></div>
+                    <div style="padding:10px 8px; border:2px solid #c99447; border-radius:8px; background:#171717; color:#eee; font-weight:bold; text-align:center; font-size:14px;">
+                        Tommen<br>Baratheon
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- TYRION -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#c99447;"></div>
+
+            <div style="padding:12px 20px; border:2px solid #c99447; border-radius:8px; background:#171717; color:#eee; font-weight:bold; text-align:center;">
+                Tyrion Lannister
+            </div>
+        </div>
+
+    </div>
+
+</div>
+`,
+
+        events: `
+            <ul>
+                <li>Rise of House Lannister</li>
+                <li>Tywin Lannister becomes Hand of the King</li>
+                <li>The War of the Five Kings</li>
+                <li>The Battle of Blackwater</li>
+                <li>The Fall of House Lannister</li>
+            </ul>
+               `
+    },
+    targaryen: {
+        name: "House Targaryen",
+
+        history: "House Targaryen is descended from the dragonlords of Old Valyria. They conquered the Seven Kingdoms and ruled from the Iron Throne for generations.",
+
+        family: `
+<div style="display:flex; flex-direction:column; align-items:center; width:100%; padding:25px 10px;">
+
+    <!-- Parent -->
+    <div style="padding:12px 25px; border:2px solid #b46fce; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+        Aegon Targaryen
+    </div>
+
+    <!-- Vertical line -->
+    <div style="width:2px; height:35px; background:#b46fce;"></div>
+
+    <!-- Horizontal line -->
+    <div style="width:70%; height:2px; background:#b46fce;"></div>
+
+    <!-- Children -->
+    <div style="display:flex; justify-content:space-around; width:80%; position:relative;">
+
+        <!-- Rhaegar -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#b46fce;"></div>
+            <div style="padding:12px 20px; border:2px solid #b46fce; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+                Rhaegar Targaryen
+            </div>
+        </div>
+
+        <!-- Daenerys -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#b46fce;"></div>
+            <div style="padding:12px 20px; border:2px solid #b46fce; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+                Daenerys Targaryen
+            </div>
+        </div>
+
+        <!-- Viserys -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#b46fce;"></div>
+            <div style="padding:12px 20px; border:2px solid #b46fce; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+                Viserys Targaryen
+            </div>
+        </div>
+
+    </div>
+</div>
+`,
+        events: '<ul><li>Aegon Targaryen conquers the Seven Kingdoms</li><li>House Targaryen rules from the Iron Throne</li><li>Robert Baratheon leads the rebellion</li><li>Daenerys Targaryen returns to Westeros</li><li>The Battle for the Iron Throne</li></ul>'
+    },
+    baratheon: {
+    name: "House Baratheon",
+
+    history: "House Baratheon rose to power through rebellion and became one of the great houses of Westeros. They ruled the Stormlands from Storm's End and eventually claimed the Iron Throne.",
+
+    family: `
+<div style="display:flex; flex-direction:column; align-items:center; width:100%; padding:25px 10px;">
+
+    <!-- Parent -->
+    <div style="padding:12px 25px; border:2px solid #c9a24a; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+        Steffon Baratheon
+    </div>
+
+    <!-- Vertical line -->
+    <div style="width:2px; height:35px; background:#c9a24a;"></div>
+
+    <!-- Horizontal line -->
+    <div style="width:70%; height:2px; background:#c9a24a;"></div>
+
+    <!-- Children -->
+    <div style="display:flex; justify-content:space-around; width:80%; position:relative;">
+
+        <!-- Robert -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#c9a24a;"></div>
+            <div style="padding:12px 20px; border:2px solid #c9a24a; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+                Robert Baratheon
+            </div>
+        </div>
+
+        <!-- Stannis -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#c9a24a;"></div>
+            <div style="padding:12px 20px; border:2px solid #c9a24a; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+                Stannis Baratheon
+            </div>
+        </div>
+
+        <!-- Renly -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#c9a24a;"></div>
+            <div style="padding:12px 20px; border:2px solid #c9a24a; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+                Renly Baratheon
+            </div>
+        </div>
+
+    </div>
+</div>
+`,
+
+    events: '<ul><li>Robert Baratheon leads Robert\'s Rebellion</li><li>Robert Baratheon becomes King</li><li>The War of the Five Kings</li><li>Battle of the Blackwater</li><li>The fall of House Baratheon</li></ul>'
+  },
+  tyrell: {
+    name: "House Tyrell",
+
+    history: "House Tyrell is one of the great houses of Westeros, ruling the Reach from Highgarden and known for its wealth, fertile lands, and political influence.",
+
+    family: `
+<div style="display:flex; flex-direction:column; align-items:center; width:100%; padding:25px 10px;">
+
+    <!-- Parent -->
+    <div style="padding:12px 25px; border:2px solid #8ab55d; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+        Mace Tyrell
+    </div>
+
+    <!-- Vertical line -->
+    <div style="width:2px; height:35px; background:#8ab55d;"></div>
+
+    <!-- Horizontal line -->
+    <div style="width:70%; height:2px; background:#8ab55d;"></div>
+
+    <!-- Children -->
+    <div style="display:flex; justify-content:space-around; width:80%; position:relative;">
+
+        <!-- Margaery -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#8ab55d;"></div>
+            <div style="padding:12px 20px; border:2px solid #8ab55d; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+                Margaery Tyrell
+            </div>
+        </div>
+
+        <!-- Loras -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#8ab55d;"></div>
+            <div style="padding:12px 20px; border:2px solid #8ab55d; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+                Loras Tyrell
+            </div>
+        </div>
+
+        <!-- Garlan -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#8ab55d;"></div>
+            <div style="padding:12px 20px; border:2px solid #8ab55d; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+                Garlan Tyrell
+            </div>
+        </div>
+
+    </div>
+</div>
+`,
+    events: '<ul><li>House Tyrell rises to prominence in the Reach</li><li>Margaery Tyrell becomes Queen</li><li>Alliance with House Lannister</li><li>The Battle of the Blackwater</li><li>The fall of House Tyrell</li></ul>'
+  },
+  martell: {
+    name: "House Martell",
+
+    history: "House Martell rules Dorne from Sunspear, fiercely independent and known for its patience, pride, and determination.",
+
+    family: `
+<div style="display:flex; flex-direction:column; align-items:center; width:100%; padding:25px 10px;">
+
+    <!-- Parent -->
+    <div style="padding:12px 25px; border:2px solid #d58a4a; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+        Doran Martell
+    </div>
+
+    <!-- Vertical line -->
+    <div style="width:2px; height:35px; background:#d58a4a;"></div>
+
+    <!-- Horizontal line -->
+    <div style="width:70%; height:2px; background:#d58a4a;"></div>
+
+    <!-- Children -->
+    <div style="display:flex; justify-content:space-around; width:80%; position:relative;">
+
+        <!-- Arianne -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#d58a4a;"></div>
+            <div style="padding:12px 20px; border:2px solid #d58a4a; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+                Arianne Martell
+            </div>
+        </div>
+
+        <!-- Quentyn -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#d58a4a;"></div>
+            <div style="padding:12px 20px; border:2px solid #d58a4a; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+                Quentyn Martell
+            </div>
+        </div>
+
+        <!-- Trystane -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#d58a4a;"></div>
+            <div style="padding:12px 20px; border:2px solid #d58a4a; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+                Trystane Martell
+            </div>
+        </div>
+
+    </div>
+</div>
+`,
+    events: '<ul><li>House Martell joins the Seven Kingdoms</li><li>Elia Martell marries Rhaegar Targaryen</li><li>Oberyn Martell seeks justice for Elia</li><li>Dorne remains fiercely independent</li></ul>'
+  },
+  greyjoy: {
+    name: "House Greyjoy",
+
+    history: "House Greyjoy rules the Iron Islands from Pyke, a proud and fierce house built on seafaring, raiding, and independence.",
+
+    family: `
+<div style="display:flex; flex-direction:column; align-items:center; width:100%; padding:25px 10px;">
+
+    <!-- Parent -->
+    <div style="padding:12px 25px; border:2px solid #7f8c8d; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+        Balon Greyjoy
+    </div>
+
+    <!-- Vertical line -->
+    <div style="width:2px; height:35px; background:#7f8c8d;"></div>
+
+    <!-- Horizontal line -->
+    <div style="width:70%; height:2px; background:#7f8c8d;"></div>
+
+    <!-- Children -->
+    <div style="display:flex; justify-content:space-around; width:80%; position:relative;">
+
+        <!-- Yara -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#7f8c8d;"></div>
+            <div style="padding:12px 20px; border:2px solid #7f8c8d; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+                Yara Greyjoy
+            </div>
+        </div>
+
+        <!-- Theon -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#7f8c8d;"></div>
+            <div style="padding:12px 20px; border:2px solid #7f8c8d; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+                Theon Greyjoy
+            </div>
+        </div>
+
+        <!-- Euron -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#7f8c8d;"></div>
+            <div style="padding:12px 20px; border:2px solid #7f8c8d; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+                Euron Greyjoy
+            </div>
+        </div>
+
+    </div>
+</div>
+`,
+
+    events: '<ul><li>Balon Greyjoy leads the Greyjoy Rebellion</li><li>Theon Greyjoy is taken to Winterfell</li><li>The Greyjoys attack the North</li><li>Euron Greyjoy returns to the Iron Islands</li></ul>'
+  },
+  tully: {
+    name: "House Tully",
+
+    history: "House Tully rules the Riverlands from Riverrun, a proud house known for loyalty, family, and its strong ties to the rivers of Westeros.",
+
+    family: `
+<div style="display:flex; flex-direction:column; align-items:center; width:100%; padding:25px 10px;">
+
+    <!-- Parent -->
+    <div style="padding:12px 25px; border:2px solid #5f9ea0; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+        Hoster Tully
+    </div>
+
+    <!-- Vertical line -->
+    <div style="width:2px; height:35px; background:#5f9ea0;"></div>
+
+    <!-- Horizontal line -->
+    <div style="width:70%; height:2px; background:#5f9ea0;"></div>
+
+    <!-- Children -->
+    <div style="display:flex; justify-content:space-around; width:80%; position:relative;">
+
+        <!-- Catelyn -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#5f9ea0;"></div>
+            <div style="padding:12px 20px; border:2px solid #5f9ea0; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+                Catelyn Tully
+            </div>
+        </div>
+
+        <!-- Lysa -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#5f9ea0;"></div>
+            <div style="padding:12px 20px; border:2px solid #5f9ea0; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+                Lysa Tully
+            </div>
+        </div>
+
+        <!-- Edmure -->
+        <div style="display:flex; flex-direction:column; align-items:center; width:30%;">
+            <div style="width:2px; height:25px; background:#5f9ea0;"></div>
+            <div style="padding:12px 20px; border:2px solid #5f9ea0; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+                Edmure Tully
+            </div>
+        </div>
+
+    </div>
+</div>
+`,
+
+    events: '<ul><li>Hoster Tully rules the Riverlands</li><li>Catelyn Tully marries Eddard Stark</li><li>The Riverlands become a major battleground during the War of the Five Kings</li><li>Edmure Tully becomes Lord of Riverrun</li></ul>'
+  },
+  arryn: {
+    name: "House Arryn",
+
+    history: "House Arryn rules the Vale from the Eyrie, a proud and ancient house known for honor, tradition, and the defense of the mountain passes.",
+
+    family: `
+<div style="display:flex; flex-direction:column; align-items:center; width:100%; padding:25px 10px;">
+
+    <!-- Jon Arryn -->
+    <div style="padding:12px 25px; border:2px solid #8fa9c7; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+        Jon Arryn
+    </div>
+
+    <!-- Line to Lysa -->
+    <div style="width:2px; height:35px; background:#8fa9c7;"></div>
+
+    <!-- Lysa -->
+    <div style="padding:12px 25px; border:2px solid #8fa9c7; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+        Lysa Arryn
+    </div>
+
+    <!-- Line to Robin -->
+    <div style="width:2px; height:35px; background:#8fa9c7;"></div>
+
+    <!-- Robin -->
+    <div style="padding:12px 25px; border:2px solid #8fa9c7; border-radius:8px; background:#171717; color:#eee; font-family:Georgia, serif; font-weight:bold; text-align:center;">
+        Robin Arryn
+    </div>
+
+</div>
+`,
+    events: '<ul><li>Jon Arryn becomes Hand of the King</li><li>Jon Arryn is secretly murdered</li><li>Lysa Arryn rules the Vale from the Eyrie</li><li>The Vale enters the War of the Five Kings</li></ul>'
+},
+};
+
+
+function openHouse(house) {
+
+    const data = houseDetails[house];
+
+    if (!data) return;
+
+    // Remove an already open modal
+    const oldModal = document.getElementById("houseModal");
+    if (oldModal) oldModal.remove();
+
+    // Get the original house card
+    const originalCard = document.getElementById(house);
+
+    // Create modal
+    const modal = document.createElement("div");
+    modal.id = "houseModal";
+
+    // Create modal box
+    const box = document.createElement("div");
+    box.className = "house-modal-box";
+
+    // Close button
+    const close = document.createElement("button");
+    close.className = "house-close";
+    close.innerHTML = "×";
+    close.onclick = closeHouse;
+
+    // Modal title
+    const title = document.createElement("h1");
+    title.textContent = data.name;
+
+    // Clone the original card
+   const card = originalCard.cloneNode(true);
+
+// IMPORTANT: remove the original card identity/classes
+card.classList.remove("house");
+card.removeAttribute("id");
+card.removeAttribute("onclick");
+
+card.querySelectorAll("[onclick]").forEach(element => {
+    element.removeAttribute("onclick");
+});
+
+// Give it ONLY the modal-card class
+card.className = "modal-house-card";
+
+    // Tabs
+    const tabs = document.createElement("div");
+    tabs.className = "house-tabs";
+
+    tabs.innerHTML = `
+        <button onclick="showHouseTab('history')">
+            📜 History
+        </button>
+
+        <button onclick="showHouseTab('family')">
+            🌳 Family Tree
+        </button>
+
+        <button onclick="showHouseTab('events')">
+            ⚔ Major Events
+        </button>
+    `;
+
+    // History
+    const history = document.createElement("div");
+    history.id = "house-history";
+    history.className = "house-tab-content";
+    history.style.display = "none";
+
+   history.innerHTML = `
+    <h2>House History</h2>
+
+    <p>
+        ${data.history}
+    </p>
+
+    <p>
+        House ${data.name.replace("House ", "")} has played an important role
+        in the history and politics of Westeros. From its ancestral lands and
+        strong traditions to the conflicts that shaped the Seven Kingdoms,
+        the house has built its reputation through generations of loyalty,
+        ambition, courage, and struggle.
+    </p>
+
+    <p>
+        The members of House ${data.name.replace("House ", "")} have faced
+        wars, alliances, betrayals, victories, and losses throughout the
+        turbulent history of Westeros. Their decisions have often influenced
+        the balance of power between the great houses and changed the course
+        of major events.
+    </p>
+
+    <p>
+        Their ancestral seat remains a symbol of their identity and heritage.
+        The traditions passed from one generation to another continue to
+        define the values, strengths, and responsibilities associated with
+        the house.
+    </p>
+
+    <p>
+        Through times of peace and war, House ${data.name.replace("House ", "")}
+        has remained an important part of the story of the Seven Kingdoms.
+        Its history is shaped not only by its greatest victories, but also
+        by the sacrifices and difficult choices made by its members.
+    </p>
+`;
+
+    // Family
+    const family = document.createElement("div");
+    family.id = "house-family";
+    family.className = "house-tab-content";
+    family.style.display = "none";
+
+    family.innerHTML = `
+        <h2>Family Tree</h2>
+        ${data.family}
+    `;
+
+    // Events
+const events = document.createElement("div");
+events.id = "house-events";
+events.className = "house-tab-content";
+events.style.display = "none";
+
+events.innerHTML = `
+    <h2>Major Events</h2>
+    ${data.events}
+`;
+
+// Make every event clickable
+const eventItems = events.querySelectorAll("li");
+
+const eventDetails = {
+    "The Red Wedding": {
+        title: "The Red Wedding",
+        text: "The Red Wedding was one of the bloodiest betrayals of the War of the Five Kings. During the wedding feast of Edmure Tully and Roslin Frey, Robb Stark, his mother Catelyn Stark, and many of their followers were betrayed and murdered by the Freys and their allies. The massacre dealt a devastating blow to House Stark and changed the balance of power in Westeros."
+    },
+
+    "The War of the Five Kings": {
+        title: "The War of the Five Kings",
+        text: "The War of the Five Kings began after the death of King Robert Baratheon. Several rulers claimed the Iron Throne or independence, leading to a massive conflict across Westeros. The war involved the forces of House Stark, House Lannister, House Baratheon and other major houses."
+    },
+
+    "The Battle of Winterfell": {
+        title: "The Battle of Winterfell",
+        text: "The Battle of Winterfell was fought against the Army of the Dead. The defenders of Winterfell gathered forces from across Westeros and fought to protect the living from the Night King and his army."
+    },
+
+    "Ned Stark becomes Hand of the King": {
+        title: "Ned Stark becomes Hand of the King",
+        text: "King Robert Baratheon asked his old friend Eddard Stark to become the Hand of the King. Ned travelled from Winterfell to King's Landing, where he became involved in the political conflicts surrounding the royal court."
+    },
+
+    "Rise of House Stark in the North": {
+        title: "Rise of House Stark in the North",
+        text: "House Stark became one of the most powerful houses in the North, ruling from Winterfell. The Starks were known for their loyalty, duty and strong connection to the people of the North."
+    },
+    "Rise of House Lannister": {
+    title: "Rise of House Lannister",
+    text: "House Lannister rose to become one of the wealthiest and most powerful houses in Westeros. Based at Casterly Rock, the family built its influence through immense wealth, political power and military strength. Tywin Lannister became the central figure behind the family's dominance."
+},
+
+"Tywin Lannister becomes Hand of the King": {
+    title: "Tywin Lannister Becomes Hand of the King",
+    text: "Tywin Lannister became Hand of the King during the War of the Five Kings and played a crucial role in defending the Lannister position in King's Landing. His political influence and military strategy helped keep the Iron Throne under Lannister control."
+},
+
+"The War of the Five Kings": {
+    title: "The War of the Five Kings",
+    text: "The War of the Five Kings began after the death of King Robert Baratheon. Several rulers and claimants fought for power across Westeros. House Lannister fought to keep Joffrey Baratheon on the Iron Throne and ultimately played a major role in the conflict."
+},
+
+"The Red Wedding": {
+    title: "The Red Wedding",
+    text: "The Red Wedding was a massacre at the Twins during the War of the Five Kings. Robb Stark, Catelyn Stark and many of their followers were murdered after being betrayed by House Frey and House Bolton. The event dealt a devastating blow to the Stark cause and greatly strengthened Lannister power."
+},
+
+"The Battle of Blackwater": {
+    title: "The Battle of Blackwater",
+    text: "The Battle of Blackwater took place when Stannis Baratheon's forces attacked King's Landing. Tyrion Lannister organized the city's defence and used wildfire against the attacking fleet. Tywin Lannister and House Tyrell later arrived with reinforcements, helping secure a Lannister victory."
+},
+
+"The Fall of House Lannister": {
+    title: "The Fall of House Lannister",
+    text: "House Lannister's dominance eventually collapsed as its political power weakened and its enemies grew stronger. Cersei lost important allies, Jaime abandoned her, and Daenerys Targaryen attacked King's Landing. Cersei and Jaime died beneath the Red Keep, marking the end of the Lannister family's rule."
+},
+"Aegon Targaryen conquers the Seven Kingdoms": {
+    title: "Aegon Targaryen conquers the Seven Kingdoms",
+    text: "Aegon Targaryen, accompanied by his sister-wives Visenya and Rhaenys and their dragons, began the conquest of Westeros. Using his dragons and armies, Aegon defeated or brought most of the Seven Kingdoms under his rule and established the foundation of Targaryen power in Westeros."
+},
+
+"House Targaryen rules from the Iron Throne": {
+    title: "House Targaryen rules from the Iron Throne",
+    text: "After Aegon's conquest, House Targaryen ruled much of Westeros from the Iron Throne for generations. The Targaryen dynasty maintained control through successive kings until political conflict, rebellion and the eventual overthrow of the dynasty brought their long reign to an end."
+},
+
+"Robert Baratheon leads the rebellion": {
+    title: "Robert Baratheon leads the rebellion",
+    text: "Robert Baratheon joined forces with other powerful houses in a rebellion against King Aerys II Targaryen. The conflict became known as Robert's Rebellion and eventually resulted in the defeat of the Targaryen dynasty and Robert taking the Iron Throne."
+},
+
+"Daenerys Targaryen returns to Westeros": {
+    title: "Daenerys Targaryen returns to Westeros",
+    text: "Daenerys Targaryen returned to Westeros with her dragons, armies and allies to pursue her claim to the Iron Throne. Her arrival marked the beginning of her campaign to reclaim the throne for House Targaryen."
+},
+
+"The Battle for the Iron Throne": {
+    title: "The Battle for the Iron Throne",
+    text: "The struggle for the Iron Throne reached its final stages as competing forces fought for control of Westeros. The conflict ultimately changed the political order of the Seven Kingdoms and brought the long struggle for the throne to an end."
+},
+"Robert Baratheon leads Robert's Rebellion": {
+    title: "Robert Baratheon leads Robert's Rebellion",
+    text: "Robert Baratheon led a major rebellion against the Targaryen dynasty after the kidnapping of Lyanna Stark and the actions of King Aerys II. The rebellion ended with the defeat of the Targaryens and Robert claiming the Iron Throne."
+},
+
+"Robert Baratheon becomes King": {
+    title: "Robert Baratheon becomes King",
+    text: "After the successful rebellion against the Targaryen dynasty, Robert Baratheon became King of the Seven Kingdoms. He established House Baratheon as the ruling house of Westeros."
+},
+
+"The War of the Five Kings": {
+    title: "The War of the Five Kings",
+    text: "Following the death of King Robert Baratheon, several rival kings and claimants fought for control of Westeros. The conflict became known as the War of the Five Kings and caused widespread destruction across the realm."
+},
+
+"Battle of the Blackwater": {
+    title: "Battle of the Blackwater",
+    text: "The Battle of the Blackwater was fought when Stannis Baratheon attacked King's Landing to claim the Iron Throne. The Lannister forces, supported by House Tyrell and wildfire, successfully defended the city and defeated Stannis's assault."
+},
+
+"The fall of House Baratheon": {
+    title: "The fall of House Baratheon",
+    text: "The deaths of Robert Baratheon and his brothers, along with the conflicts surrounding the Iron Throne, brought House Baratheon's direct claim to the throne to an end. The house was left severely weakened after years of war and political struggle."
+},
+"House Tyrell rises to prominence in the Reach": {
+    title: "House Tyrell rises to prominence in the Reach",
+    text: "House Tyrell became one of the most powerful houses in the Reach, ruling from Highgarden and controlling a wealthy and fertile region of Westeros. Through political alliances and marriage, the Tyrells increased their influence across the realm."
+},
+
+"Margaery Tyrell becomes Queen": {
+    title: "Margaery Tyrell becomes Queen",
+    text: "Margaery Tyrell became queen through a series of political marriages. She first married Renly Baratheon, then became engaged to King Joffrey Baratheon and later married King Tommen Baratheon, strengthening House Tyrell's influence at King's Landing."
+},
+
+"The Battle of the Blackwater": {
+    title: "The Battle of the Blackwater",
+    text: "The Battle of the Blackwater was fought when Stannis Baratheon attacked King's Landing to claim the Iron Throne. The Lannister forces, led by Tyrion Lannister, defended the city using wildfire and naval tactics. The arrival of House Tyrell's forces turned the battle in favor of the defenders, defeating Stannis's army."
+},
+"Alliance with House Lannister": {
+    title: "Alliance with House Lannister",
+    text: "House Tyrell formed an important alliance with House Lannister during the War of the Five Kings. The alliance brought Tyrell military strength and resources to the Lannister side and helped secure their position in King's Landing."
+},
+
+"The fall of House Tyrell": {
+    title: "The fall of House Tyrell",
+    text: "House Tyrell suffered a decisive defeat when Highgarden was captured by the Lannister army. Olenna Tyrell was later killed, bringing the main Tyrell line and its political power to an end."
+},
+"House Martell joins the Seven Kingdoms": {
+    title: "House Martell joins the Seven Kingdoms",
+    text: "House Martell became part of the political realm of the Seven Kingdoms while retaining the unique traditions, laws and customs of Dorne."
+},
+
+"Elia Martell marries Rhaegar Targaryen": {
+    title: "Elia Martell marries Rhaegar Targaryen",
+    text: "Elia Martell of Dorne married Prince Rhaegar Targaryen, heir to the Iron Throne. The marriage strengthened the political connection between House Martell and the Targaryen dynasty."
+},
+
+"Oberyn Martell seeks justice for Elia": {
+    title: "Oberyn Martell seeks justice for Elia",
+    text: "After Elia Martell was killed during the Sack of King's Landing, her brother Oberyn Martell sought justice for her death. He later confronted Ser Gregor Clegane in a trial by combat."
+},
+
+"Dorne remains fiercely independent": {
+    title: "Dorne remains fiercely independent",
+    text: "Dorne maintained its distinct identity, traditions and customs despite being part of the Seven Kingdoms. Its people continued to value their independence and unique Dornish culture."
+},
+"Balon Greyjoy leads the Greyjoy Rebellion": {
+    title: "Balon Greyjoy leads the Greyjoy Rebellion",
+    text: "Balon Greyjoy declared himself King of the Iron Islands and led a rebellion against King Robert Baratheon. The rebellion was defeated, and Balon was forced to surrender."
+},
+
+"Theon Greyjoy is taken to Winterfell": {
+    title: "Theon Greyjoy is taken to Winterfell",
+    text: "After the Greyjoy Rebellion was defeated, Theon Greyjoy was taken to Winterfell as a ward of Eddard Stark. He grew up alongside the Stark children while remaining connected to his Greyjoy heritage."
+},
+
+"The Greyjoys attack the North": {
+    title: "The Greyjoys attack the North",
+    text: "During the War of the Five Kings, the Greyjoys launched attacks against the North. Theon Greyjoy captured Winterfell, while Greyjoy forces seized several northern territories."
+},
+
+"Euron Greyjoy returns to the Iron Islands": {
+    title: "Euron Greyjoy returns to the Iron Islands",
+    text: "Euron Greyjoy returned to the Iron Islands after years away. He challenged his brother Balon's rule and sought control of the Iron Islands and the Greyjoy fleet."
+},
+"Hoster Tully rules the Riverlands": {
+    title: "Hoster Tully rules the Riverlands",
+    text: "Hoster Tully ruled the Riverlands from Riverrun and was known for valuing family, duty, and honor."
+},
+
+"Catelyn Tully marries Eddard Stark": {
+    title: "Catelyn Tully marries Eddard Stark",
+    text: "Catelyn Tully married Eddard Stark, strengthening the alliance between House Tully and House Stark."
+},
+
+"The Riverlands become a major battleground during the War of the Five Kings": {
+    title: "The Riverlands become a major battleground during the War of the Five Kings",
+    text: "The Riverlands became one of the main battlefields during the War of the Five Kings, suffering greatly as armies fought for control of the region."
+},
+
+"Edmure Tully becomes Lord of Riverrun": {
+    title: "Edmure Tully becomes Lord of Riverrun",
+    text: "After the death of Hoster Tully, Edmure Tully inherited Riverrun and became Lord of Riverrun."
+},
+"Jon Arryn becomes Hand of the King": {
+    title: "Jon Arryn becomes Hand of the King",
+    text: "Jon Arryn became Hand of the King and served King Robert Baratheon, helping govern the realm."
+},
+
+"Jon Arryn is secretly murdered": {
+    title: "Jon Arryn is secretly murdered",
+    text: "Jon Arryn was secretly murdered, an event that set off a chain of investigations and political conflicts in Westeros."
+},
+
+"Lysa Arryn rules the Vale from the Eyrie": {
+    title: "Lysa Arryn rules the Vale from the Eyrie",
+    text: "After Jon Arryn's death, Lysa Arryn ruled the Vale from the Eyrie while protecting her son, Robert Arryn."
+},
+
+"The Vale enters the War of the Five Kings": {
+    title: "The Vale enters the War of the Five Kings",
+    text: "The Vale became involved in the political struggles surrounding the War of the Five Kings, while remaining largely isolated behind its mountain defenses."
+},
+};
+
+// Style and activate every event
+// Make every event clickable
+eventItems.forEach((item) => {
+
+    item.style.cursor = "pointer";
+    item.style.transition = "0.2s";
+
+    item.addEventListener("click", () => {
+
+        const eventName = item.textContent.trim();
+
+        const details = eventDetails[eventName] || {
+            title: eventName,
+            text: "Detailed information about this event will be added soon."
+        };
+
+        // Create event popup
+        const eventModal = document.createElement("div");
+
+        eventModal.innerHTML = `
+            <div style="
+                position:fixed;
+                inset:0;
+                background:rgba(0,0,0,0.88);
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                z-index:10000;
+                padding:25px;
+            ">
+
+                <div style="
+                    position:relative;
+                    width:min(800px,90vw);
+                    max-height:80vh;
+                    overflow-y:auto;
+                    background:#111;
+                    border:2px solid #c99447;
+                    border-radius:12px;
+                    padding:40px;
+                    color:#eee;
+                    font-family:Georgia,serif;
+                    box-shadow:0 0 40px rgba(0,0,0,0.8);
+                ">
+
+                    <button id="closeEventModal" style="
+                        position:absolute;
+                        top:10px;
+                        right:18px;
+                        background:none;
+                        border:none;
+                        color:#fff;
+                        font-size:32px;
+                        cursor:pointer;
+                    ">&times;</button>
+
+                    <h2 style="
+                        color:#d6b56c;
+                        text-align:center;
+                        margin-bottom:25px;
+                    ">${details.title}</h2>
+
+                    <p style="
+                        font-size:18px;
+                        line-height:1.8;
+                        text-align:justify;
+                    ">${details.text}</p>
+
+                </div>
+            </div>
+        `;
+
+        document.body.appendChild(eventModal);
+
+        // Close popup
+        eventModal.querySelector("#closeEventModal").onclick = () => {
+            eventModal.remove();
+        };
+
+        // Close when clicking outside the card
+        eventModal.querySelector("div").onclick = (e) => {
+            if (e.target === e.currentTarget) {
+                eventModal.remove();
+            }
+        };
+
+    });
+
+});
+
+    // Put everything inside box
+    box.appendChild(close);
+    box.appendChild(title);
+    box.appendChild(card);
+    box.appendChild(tabs);
+    box.appendChild(history);
+    box.appendChild(family);
+    box.appendChild(events);
+
+    // Put box inside modal
+    modal.appendChild(box);
+
+    // Put modal into page
+    document.body.appendChild(modal);
+
+    // Modal styling
+    Object.assign(modal.style, {
+        position: "fixed",
+        inset: "0",
+        background: "rgba(0,0,0,0.88)",
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        zIndex: "9999",
+        padding: "25px",
+        overflowY: "auto"
+    });
+
+    // Box styling
+    Object.assign(box.style, {
+        position: "relative",
+        width: "min(900px, 95vw)",
+        maxHeight: "90vh",
+        overflowY: "auto",
+        background: "#111",
+        border: "1px solid #a98b55",
+        padding: "40px",
+        color: "#eee",
+        boxShadow: "0 0 40px rgba(0,0,0,0.8)",
+        fontFamily: "Georgia, serif"
+    });
+
+    // Title
+    title.style.color = "#d6b56c";
+    title.style.textAlign = "center";
+
+    // Close button
+    Object.assign(close.style, {
+        position: "absolute",
+        right: "18px",
+        top: "12px",
+        background: "none",
+        border: "none",
+        color: "#fff",
+        fontSize: "32px",
+        cursor: "pointer"
+    });
+
+   // ===== MODAL HOUSE CARD DESIGN =====
+
+Object.assign(card.style, {
+    width: "100%",
+    maxWidth: "520px",
+    margin: "20px auto",
+    padding: "30px",
+    boxSizing: "border-box",
+    display: "block",
+    position: "relative",
+    transform: "none",
+    clipPath: "none",
+    textAlign: "center",
+    background: "linear-gradient(180deg, #1c170f, #111)",
+    border: "1px solid rgba(176,141,70,.35)",
+    boxShadow: "0 10px 30px rgba(0,0,0,.35)"
+});
+
+// Fix the sigil image
+const modalImg = card.querySelector(".icon img");
+
+if (modalImg) {
+    Object.assign(modalImg.style, {
+        width: "220px",
+        height: "220px",
+        maxWidth: "100%",
+        maxHeight: "220px",
+        objectFit: "contain",
+        display: "block",
+        margin: "0 auto"
+    });
+}
+
+// Fix icon container
+const modalIcon = card.querySelector(".icon");
+
+if (modalIcon) {
+    Object.assign(modalIcon.style, {
+        width: "220px",
+        height: "220px",
+        margin: "0 auto 18px",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center"
+    });
+}
+
+// House name
+const modalHouseName = card.querySelector("h3");
+
+if (modalHouseName) {
+    Object.assign(modalHouseName.style, {
+        textAlign: "center",
+        fontSize: "1.8rem",
+        margin: "12px 0",
+        letterSpacing: ".06em"
+    });
+}
+
+// Sigil name
+const modalSigil = card.querySelector(".sigil-name");
+
+if (modalSigil) {
+    Object.assign(modalSigil.style, {
+        textAlign: "center",
+        margin: "5px 0",
+        fontSize: ".85rem"
+    });
+}
+
+// Motto
+const modalWords = card.querySelector(".words");
+
+if (modalWords) {
+    Object.assign(modalWords.style, {
+        textAlign: "center",
+        margin: "10px 0",
+        fontSize: "1.1rem"
+    });
+}
+
+// Seat + Region
+const modalMeta = card.querySelector(".meta");
+
+if (modalMeta) {
+    Object.assign(modalMeta.style, {
+        display: "flex",
+        justifyContent: "center",
+        alignItems: "center",
+        gap: "35px",
+        margin: "18px 0",
+        flexWrap: "wrap",
+        textAlign: "center"
+    });
+}
+
+// Lore
+const modalLore = card.querySelector(".lore");
+
+if (modalLore) {
+    Object.assign(modalLore.style, {
+        marginTop: "20px",
+        paddingTop: "18px",
+        textAlign: "center",
+        lineHeight: "1.8"
+    });
+}
+
+    // Tabs
+    Object.assign(tabs.style, {
+        display: "flex",
+        justifyContent: "center",
+        gap: "10px",
+        flexWrap: "wrap",
+        margin: "25px 0"
+    });
+
+    // Tab buttons
+    tabs.querySelectorAll("button").forEach(btn => {
+        Object.assign(btn.style, {
+            background: "#241d15",
+            color: "#d6b56c",
+            border: "1px solid #8d7345",
+            padding: "10px 16px",
+            cursor: "pointer",
+            fontFamily: "Georgia, serif"
+        });
+    });
+
+    // Tab content
+    box.querySelectorAll(".house-tab-content").forEach(section => {
+        section.style.lineHeight = "1.8";
+    });
+}
+function showHouseTab(tab) {
+
+    document.querySelectorAll(".house-tab-content").forEach(section => {
+        section.style.display = "none";
+    });
+
+    document.getElementById("house-" + tab).style.display = "block";
+}
+
+function closeHouse() {
+
+    const modal = document.getElementById("houseModal");
+
+    if (modal) {
+        modal.remove();
+    }
+}
+</script>
+
+</body>
+</html>
