@@ -1056,29 +1056,70 @@ nextBtn.onclick = () => {
     }
 };
 }
-  function showResult(){
-    let winner = 'stark', best = -1;
-    Object.entries(scores).forEach(([house, score])=>{
-      if(score > best){ best = score; winner = house; }
+  function showResult() {
+
+    // Reset scores
+    Object.keys(scores).forEach(k => scores[k] = 0);
+
+    // Calculate scores from selected answers
+    answers.forEach(answer => {
+        if (answer && scores[answer] !== undefined) {
+            scores[answer]++;
+        }
     });
-    const data = characterData.find(c => c.id === winner || c.house === winner || c.houseId === winner);
-    document.getElementById('resultIcon').innerHTML = `<img src="${data.photo}" alt="${data.name}" style="width:100%;height:100%;object-fit:contain;border-radius:50%;">`;
-    document.getElementById('resultIcon').style.setProperty('--house-color', data.color);
-    document.getElementById('resultHouseLabel').textContent = "Your Character Is";
-    document.getElementById('resultName').textContent = data.name;
-    document.getElementById('resultWords').textContent = data.nature;
-    document.getElementById('resultWords').style.color = data.color;
-    document.getElementById('resultDesc').textContent = data.bio;
+
+    // Find highest score
+    let winner = null;
+    let best = -1;
+
+    Object.entries(scores).forEach(([character, score]) => {
+        if (score > best) {
+            best = score;
+            winner = character;
+        }
+    });
+
+    // Find character
+    const data = characterData.find(c => c.id === winner);
+
+    if (!data) {
+        console.error("Character not found:", winner);
+        return;
+    }
+
+    document.getElementById('resultIcon').innerHTML =
+        `<img src="${data.photo}" alt="${data.name}"
+        style="width:100%;height:100%;object-fit:contain;border-radius:50%;">`;
+
+    document.getElementById('resultIcon')
+        .style.setProperty('--house-color', data.color || '#B08D46');
+
+    document.getElementById('resultHouseLabel').textContent =
+        "Your Character Is";
+
+    document.getElementById('resultName').textContent =
+        data.name;
+
+    document.getElementById('resultWords').textContent =
+        data.nature;
+
+    document.getElementById('resultWords').style.color =
+        data.color || '#B08D46';
+
+    document.getElementById('resultDesc').textContent =
+        data.bio;
+
     quizBody.style.display = 'none';
     quizResult.classList.add('show');
-  }
+}
   document.getElementById('quizRestart').addEventListener('click', ()=>{
     qIndex = 0;
     Object.keys(scores).forEach(k => scores[k] = 0);
+    answers.length = 0;
     quizResult.classList.remove('show');
     quizBody.style.display = '';
     renderQuestion();
-  });
+});
 
   buildProgress();
   renderQuestion();
